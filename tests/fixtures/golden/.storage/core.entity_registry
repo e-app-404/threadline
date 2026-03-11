@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "core.entity_registry",
+  "data": {
+    "entities": [
+      {
+        "entity_id": "binary_sensor.withings_in_bed",
+        "platform": "withings",
+        "config_entry_id": "abc001",
+        "unique_id": "withings_in_bed_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "binary_sensor.bedroom_occupancy_status",
+        "platform": "area_occupancy",
+        "config_entry_id": "abc002",
+        "unique_id": "bedroom_occupancy_status_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "sensor.bedroom_presence_confidence",
+        "platform": "area_occupancy",
+        "config_entry_id": "abc003",
+        "unique_id": "bedroom_presence_confidence_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "sensor.bedroom_occupancy_probability",
+        "platform": "area_occupancy",
+        "config_entry_id": "abc004",
+        "unique_id": "bedroom_occupancy_probability_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "sensor.bedroom_detected_activity",
+        "platform": "area_occupancy",
+        "config_entry_id": "abc005",
+        "unique_id": "bedroom_detected_activity_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "binary_sensor.evert_sleep_in_bed",
+        "platform": "template",
+        "config_entry_id": "abc006",
+        "unique_id": "evert_sleep_in_bed_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "binary_sensor.evert_sleep_probably_asleep",
+        "platform": "template",
+        "config_entry_id": "abc007",
+        "unique_id": "evert_sleep_probably_asleep_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "binary_sensor.evert_sleep_asleep",
+        "platform": "template",
+        "config_entry_id": "abc008",
+        "unique_id": "evert_sleep_asleep_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "sensor.evert_sleep_confidence",
+        "platform": "template",
+        "config_entry_id": "abc009",
+        "unique_id": "evert_sleep_confidence_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "sensor.evert_sleep_state",
+        "platform": "template",
+        "config_entry_id": "abc010",
+        "unique_id": "evert_sleep_state_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "input_boolean.bedtime_mode",
+        "platform": "input_boolean",
+        "config_entry_id": "abc011",
+        "unique_id": "bedtime_mode_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "automation.bedtime_routine",
+        "platform": "automation",
+        "config_entry_id": "abc012",
+        "unique_id": "bedtime_routine_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      },
+      {
+        "entity_id": "automation.sleep_monitor",
+        "platform": "automation",
+        "config_entry_id": "abc013",
+        "unique_id": "sleep_monitor_001",
+        "name": null,
+        "icon": null,
+        "disabled_by": null,
+        "area_id": "bedroom"
+      }
+    ],
+    "deleted_entities": []
+  }
+}

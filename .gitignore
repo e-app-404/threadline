@@ -1,0 +1,53 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Distribution and packaging
+dist/
+build/
+*.egg-info/
+*.egg
+*.whl
+
+# pytest and coverage
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# mypy
+.mypy_cache/
+
+# IDE and editor
+.idea/
+*.swp
+*.swo
+*~
+.vscode/settings.json
+.vscode/launch.json
+
+# OS files
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+# Logs and temporary runtime output
+*.log
+
+# Recorder database and copied HA logs
+home-assistant_v2.db
+home-assistant.log
+home-assistant.log.*
+
+# Project-specific generated artifacts
+threadline/artifacts/

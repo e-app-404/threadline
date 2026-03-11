@@ -1,0 +1,61 @@
+# Golden Fixture Sleep State Template (Reference Snippet)
+#
+# This is the canonical test pattern from tests/fixtures/golden/domain/templates/sleep_state.yaml.
+# It exercises: is_state(), states(), Jinja conditionals, float filter, multi-sensor template chains,
+# and optional meta: provenance blocks.
+#
+# Use this as a reference when writing extraction tests or debugging AST/regex behavior.
+
+- binary_sensor:
+    - name: "Sleep In Bed"
+      unique_id: evert_sleep_in_bed
+      meta:
+        upstream_sources:
+          - binary_sensor.withings_in_bed
+          - binary_sensor.bedroom_occupancy_status
+      state: >-
+        {% if is_state('binary_sensor.withings_in_bed', 'on')
+           or is_state('binary_sensor.bedroom_occupancy_status', 'on') %}
+          on
+        {% else %}
+          off
+        {% endif %}
+
+    - name: "Sleep Probably Asleep"
+      unique_id: evert_sleep_probably_asleep
+      meta:
+        upstream_sources:
+          - binary_sensor.evert_sleep_in_bed
+          - sensor.bedroom_presence_confidence
+      state: >-
+        {% if is_state('binary_sensor.evert_sleep_in_bed', 'on')
+           and (states('sensor.bedroom_presence_confidence') | float(0) > 80) %}
+          on
+        {% else %}
+          off
+        {% endif %}
+
+    - name: "Sleep Asleep"
+      unique_id: evert_sleep_asleep
+      state: >-
+        {{ is_state('binary_sensor.evert_sleep_probably_asleep', 'on') }}
+
+- sensor:
+    - name: "Sleep Confidence"
+      unique_id: evert_sleep_confidence
+      unit_of_measurement: "%"
+      state: >-
+        {% set in_bed = is_state('binary_sensor.evert_sleep_in_bed', 'on') %}
+        {% set presence = states('sensor.bedroom_presence_confidence') | float(0) %}
+        {{ (presence * 0.7 + (100 if in_bed else 0) * 0.3) | round(0) }}
+
+    - name: "Sleep State"
+      unique_id: evert_sleep_state
+      state: >-
+        {% if is_state('binary_sensor.evert_sleep_asleep', 'on') %}
+          asleep
+        {% elif is_state('binary_sensor.evert_sleep_in_bed', 'on') %}
+          in_bed
+        {% else %}
+          awake
+        {% endif %}

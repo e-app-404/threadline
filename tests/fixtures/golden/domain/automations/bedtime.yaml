@@ -1,0 +1,13 @@
+- id: sleep_monitor
+  alias: Sleep Monitor
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.evert_sleep_asleep
+  condition:
+    - condition: template
+      value_template: "{{ is_state('sensor.evert_sleep_state', 'asleep') }}"
+  action:
+    - service: logbook.log
+      data:
+        name: Sleep Monitor
+        message: Sleep state changed.

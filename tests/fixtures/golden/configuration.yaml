@@ -1,0 +1,7 @@
+homeassistant:
+  name: Threadline Golden Fixture
+
+automation: !include automations.yaml
+template: !include_dir_merge_list domain/templates
+threadline_domain_automations: !include_dir_merge_list domain/automations
+input_boolean: !include domain/helpers/input_boolean.yaml

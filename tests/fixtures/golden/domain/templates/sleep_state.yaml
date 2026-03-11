@@ -1,0 +1,49 @@
+- binary_sensor:
+    - name: Evert Sleep In Bed
+      unique_id: evert_sleep_in_bed
+      state: >
+        {{ is_state('binary_sensor.withings_in_bed', 'on') and
+           is_state('binary_sensor.bedroom_occupancy_status', 'occupied') }}
+      meta:
+        upstream_sources:
+          - binary_sensor.withings_in_bed
+          - binary_sensor.bedroom_occupancy_status
+        owner: evert
+        last_reviewed: '2026-03-10'
+
+    - name: Evert Sleep Probably Asleep
+      unique_id: evert_sleep_probably_asleep
+      state: >
+        {{ is_state('binary_sensor.evert_sleep_in_bed', 'on') and
+           states('sensor.bedroom_presence_confidence') | float(0) > 0.7 and
+           states('sensor.bedroom_occupancy_probability') | float(0) > 0.6 }}
+      meta:
+        upstream_sources:
+          - binary_sensor.evert_sleep_in_bed
+
+    - name: Evert Sleep Asleep
+      unique_id: evert_sleep_asleep
+      state: >
+        {{ is_state('binary_sensor.evert_sleep_probably_asleep', 'on') and
+           is_state('binary_sensor.evert_sleep_in_bed', 'on') }}
+
+- sensor:
+    - name: Evert Sleep Confidence
+      unique_id: evert_sleep_confidence
+      state: >
+        {{ ((states('sensor.bedroom_presence_confidence') | float(0)) +
+            (1 if is_state('binary_sensor.evert_sleep_in_bed', 'on') else 0)) / 2 }}
+
+    - name: Evert Sleep State
+      unique_id: evert_sleep_state
+      state: >
+        {% if is_state('binary_sensor.evert_sleep_asleep', 'on') %}
+          asleep
+        {% elif states('sensor.evert_sleep_confidence') | float(0) > 0.6 %}
+          probably_asleep
+        {% else %}
+          awake
+        {% endif %}
+      meta:
+        upstream_sources:
+          - binary_sensor.evert_sleep_asleep
